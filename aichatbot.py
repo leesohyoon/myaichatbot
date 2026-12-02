@@ -7,7 +7,84 @@ st.set_page_config(
     page_icon="💗",
     layout="centered"
 )
+# 1-1. LOVE TALK 디자인 CSS
+st.markdown("""
+<style>
 
+/* 전체 배경 */
+.stApp {
+    background-color: #FAF7F2;
+}
+
+/* 사이드바 */
+[data-testid="stSidebar"] {
+    background-color: #F2EAE4;
+    border-right: 1px solid #E8D9D2;
+}
+
+/* 메인 영역 */
+.main .block-container {
+    max-width: 900px;
+    padding-top: 3rem;
+    padding-bottom: 5rem;
+}
+
+/* 메인 제목 */
+h1 {
+    color: #713C4A !important;
+    font-family: sans-serif;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+/* 소제목 */
+h2, h3 {
+    color: #713C4A !important;
+}
+
+/* 일반 텍스트 */
+p, label, span {
+    color: #594A47;
+}
+
+/* 채팅 메시지 */
+[data-testid="stChatMessage"] {
+    background-color: #FFFFFF;
+    border: 1px solid #EDE1DC;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+/* 입력창 */
+[data-testid="stChatInput"] {
+    background-color: #FFFFFF;
+    border: 1px solid #D9A6AC;
+    border-radius: 18px;
+}
+
+/* 버튼 */
+.stButton > button {
+    background-color: #713C4A;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+/* 버튼 마우스 효과 */
+.stButton > button:hover {
+    background-color: #9B6673;
+    color: white;
+}
+
+/* 입력창 */
+textarea, input {
+    border-radius: 10px !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
 # 2. 브랜드 디자인
 st.title("💗 LOVE TALK")
 st.caption("마음을 읽고, 관계를 이해하다.")

@@ -7,102 +7,112 @@ st.set_page_config(
     page_icon="💗",
     layout="centered"
 )
+```python
 # 1-1. LOVE TALK Pink & Lemon Design
 
 st.markdown("""
 <style>
 
-/* 전체 배경 */
+/* =================================
+   1. 전체 화면
+================================= */
+
 .stApp {
-    background-color: #FFF0F3;
+    background-color: #FFF5F6;
+    color: #45343A;
 }
 
-/* 사이드바 */
-[data-testid="stSidebar"] {
-    background-color: #FFF29A;
-    border-right: none;
-}
-
-/* 메인 영역 */
 .main .block-container {
-    max-width: 900px;
+    max-width: 1000px;
     padding-top: 3rem;
-    padding-bottom: 5rem;
+    padding-bottom: 3rem;
 }
 
-/* 제목 */
+/* 하단 입력 영역 */
+[data-testid="stBottom"] {
+    background-color: #FFF5F6 !important;
+}
+
+/* =================================
+   2. 사이드바
+================================= */
+
+[data-testid="stSidebar"] {
+    background-color: #FFF4A8;
+    border-right: 1px solid #F4E58A;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 2rem;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #E85F87 !important;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #59464A !important;
+}
+
+/* =================================
+   3. 메인 타이틀
+================================= */
+
 h1 {
-    color: #EC5B83 !important;
-    font-weight: 800;
+    color: #E85F87 !important;
+    font-size: 2.8rem !important;
+    font-weight: 800 !important;
     letter-spacing: -1.5px;
 }
 
 h2, h3 {
-    color: #EC5B83 !important;
+    color: #E85F87 !important;
 }
 
-/* 본문 */
-p, label {
-    color: #45343A;
-}
+/* =================================
+   4. 채팅 메시지
+================================= */
 
-/* 채팅 카드 */
 [data-testid="stChatMessage"] {
-    background-color: #FFFFFF;
-    border: 2px solid #FFD6E0;
     border-radius: 20px;
-    padding: 18px;
-    margin-bottom: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid #F9D6DF;
+    box-shadow: 0 3px 12px rgba(220, 120, 150, 0.06);
 }
 
-/* 사용자 채팅 */
+/* 사용자 메시지 */
 [data-testid="stChatMessage"]:has(
     [data-testid="chatAvatarIcon-user"]
 ) {
-    background-color: #FFE0E8;
+    background-color: #FFE0E9;
+    border: 1px solid #F7C1D0;
 }
 
-/* AI 채팅 */
+/* AI 메시지 */
 [data-testid="stChatMessage"]:has(
     [data-testid="chatAvatarIcon-assistant"]
 ) {
     background-color: #FFFFFF;
+    border: 1px solid #F9D6DF;
 }
 
-/* 채팅 입력창 */
+/* =================================
+   5. 채팅 입력창
+================================= */
+
 [data-testid="stChatInput"] {
     background-color: #FFFFFF;
-    border: 2px solid #F47C9B;
+    border: 2px solid #F3A3B8;
     border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(220, 120, 150, 0.08);
 }
 
-/* 일반 버튼 */
-.stButton > button {
-    background-color: #F47C9B;
-    color: white;
-    border: none;
-    border-radius: 14px;
-    font-weight: 600;
-}
-
-/* 버튼 호버 */
-.stButton > button:hover {
-    background-color: #EC5B83;
-    color: white;
-}
-
-/* 입력창 */
-textarea, input {
-    border-radius: 12px !important;
-}
-
-/* 구분선 */
-hr {
-    border-color: #F7C7D3;
-}
-
-</style>
-""", unsafe_allow_html=True)
+[data-testid="stChatInput"]:focus-within {
+    border-color: #E
 # 2. 브랜드 디자인
 st.title("💗 LOVE TALK")
 st.caption("마음을 읽고, 관계를 이해하다.")

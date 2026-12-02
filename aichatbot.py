@@ -364,7 +364,84 @@ if "messages" not in st.session_state:
         }
     ]
 
+# ==========================================
+# 💌 LOVE TALK 상담 시작하기
+# ==========================================
 
+if "topic_started" not in st.session_state:
+    st.session_state.topic_started = False
+
+if not st.session_state.topic_started:
+
+    st.markdown("""
+    <div style="text-align:center; margin-top:35px;">
+        <h2 style="color:#E85D88;">어떤 이야기를 나눠볼까요? 💗</h2>
+        <p style="color:#927D83;">
+            지금 가장 마음에 걸리는 고민을 선택해 주세요.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    topics = [
+        ("💔", "이별 후 마음 정리", "이별의 아픔과 감정 회복"),
+        ("💌", "썸과 밀당 고민", "상대방의 마음과 관계의 방향"),
+        ("👫", "연애 중 갈등", "반복되는 다툼과 관계 개선"),
+        ("🧠", "상대방의 심리 분석", "상대방의 행동과 심리 이해"),
+        ("💬", "카카오톡 대화 분석", "메시지 속 감정과 대화 방식"),
+        ("❤️", "나의 연애 패턴 알아보기", "나의 애착 유형과 연애 습관")
+    ]
+
+    for row in range(3):
+
+        cols = st.columns(2)
+
+        for col, idx in zip(cols, range(row * 2, row * 2 + 2)):
+
+            emoji, title, description = topics[idx]
+
+            with col:
+
+                st.markdown(f"""
+                <div style="
+                    background:white;
+                    border:1px solid #F8DCE4;
+                    border-radius:18px;
+                    padding:18px;
+                    margin-bottom:5px;
+                    min-height:105px;
+                ">
+                    <div style="font-size:25px;">{emoji}</div>
+                    <div style="
+                        color:#E85D88;
+                        font-weight:700;
+                        font-size:16px;
+                        margin-top:8px;
+                    ">{title}</div>
+                    <div style="
+                        color:#927D83;
+                        font-size:12px;
+                        margin-top:5px;
+                    ">{description}</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+                if st.button(
+                    f"{title} 상담하기 →",
+                    key=f"topic_{idx}",
+                    use_container_width=True
+                ):
+
+                    st.session_state.topic_started = True
+
+                    st.session_state.pending_prompt = (
+                        f"나는 '{title}'에 대해 상담하고 싶어. "
+                        f"이 주제에 맞게 나의 상황과 감정을 이해할 수 있도록 "
+                        f"따뜻하게 상담을 시작해 줘. "
+                        f"처음부터 여러 질문을 한꺼번에 하지 말고 "
+                        f"가장 중요한 질문부터 하나씩 물어봐 줘."
+                    )
+
+                    st.rerun()
 # ==========================================
 # 6. 기존 대화 출력
 # ==========================================
@@ -379,21 +456,20 @@ for msg in st.session_state.messages:
 # 7. 사용자 메시지 입력
 # ==========================================
 
-if prompt := st.chat_input(
+typed_prompt = st.chat_input(
     "당신의 연애 고민을 이야기해 주세요..."
-):
+)
 
-    if not groq_api_key:
-        st.warning("먼저 Groq API Key를 입력해 주세요.")
-        st.stop()
+if st.session_state.get("pending_prompt"):
 
-    st.session_state.messages.append({
-        "role": "user",
-        "content": prompt
-    })
+    prompt = st.session_state.pending_prompt
+    st.session_state.pending_prompt = None
 
-    with st.chat_message("user"):
-        st.markdown(prompt)
+else:
+
+    prompt = typed_prompt
+
+if prompt:
 
 
     # ======================================

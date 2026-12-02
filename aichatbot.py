@@ -184,7 +184,56 @@ hr {
 ::-webkit-scrollbar-track {
     background-color: transparent;
 }
+/* =================================
+   LOVE TALK 레이아웃 수정
+================================= */
 
+/* 사이드바 너비 */
+section[data-testid="stSidebar"] {
+    min-width: 300px !important;
+}
+
+/* 사이드바 제목 줄바꿈 방지 */
+[data-testid="stSidebar"] h1 {
+    font-size: 1.65rem !important;
+    white-space: nowrap !important;
+    letter-spacing: -1px !important;
+    line-height: 1.3 !important;
+}
+
+/* 사이드바 소제목 */
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    font-size: 1.2rem !important;
+}
+
+/* 메인 배경 통일 */
+html,
+body,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+.stApp {
+    background-color: #FFF5F7 !important;
+}
+
+/* 하단 채팅 영역 배경 통일 */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] {
+    background-color: #FFF5F7 !important;
+}
+
+/* 하단 채팅 입력창 */
+[data-testid="stChatInput"] {
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #F16F96 !important;
+    border-radius: 18px !important;
+}
+
+/* 사이드바 내부 여백 */
+[data-testid="stSidebar"] .block-container {
+    padding: 2rem 1.2rem !important;
+}
 </style>
 """, unsafe_allow_html=True)
 

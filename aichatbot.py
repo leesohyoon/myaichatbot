@@ -207,6 +207,7 @@ with st.sidebar:
         st.rerun()
 
 
+```python
 # 4. 대화 기록 초기화
 if "messages" not in st.session_state:
 
@@ -224,9 +225,10 @@ if "messages" not in st.session_state:
 편하게 이야기해 주세요.
 
 당신의 이야기를 함께 들여다볼게요. 💌
-            """
+"""
         }
     ]
+```
 
 
 # 5. 기존 대화 출력

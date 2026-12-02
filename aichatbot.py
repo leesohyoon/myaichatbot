@@ -1,92 +1,198 @@
 import streamlit as st
 from groq import Groq
 
-# 1. 페이지 기본 설정
-st.set_page_config(page_title="Groq AI 디자인 챗봇", page_icon="💬", layout="centered")
+# 1. 페이지 설정
+st.set_page_config(
+    page_title="LOVE TALK",
+    page_icon="💗",
+    layout="centered"
+)
 
-st.title("💬 Groq AI 크리에이티브 챗봇")
-st.caption("🚀 Powered by Groq LPU System | 홍익대학교 디자인 & 파이썬 코딩 멘토")
+# 2. 브랜드 디자인
+st.title("💗 LOVE TALK")
+st.caption("마음을 읽고, 관계를 이해하다.")
 
-# 2. 사이드바 설정 (API Key 및 모델/페르소나 변경)
+st.markdown("""
+당신의 연애 고민을 함께 들여다보는 AI 상담소입니다.
+편하게 이야기해 주세요. 당신의 이야기를 듣겠습니다. 💌
+""")
+
+# 3. 사이드바 설정
 with st.sidebar:
+
+    st.markdown("# 💗 LOVE TALK")
+    st.caption("YOUR PERSONAL RELATIONSHIP COUNSELOR")
+
+    st.divider()
+
     st.header("🔑 기본 설정")
-    groq_api_key = st.text_input("Groq API Key를 입력하세요", type="password")
-    
-    # 2026년 현재 사용 가능한 최신 모델 라인업으로 구성
-    model_options = [
-        "openai/gpt-oss-20b",  # Llama 3.1 8B의 공식 초고속 대체 모델
-        "qwen/qwen3.8-27b",    # 고성능 추론 및 코딩용 모델
-    ]
-    selected_model = st.selectbox("사용할 AI 모델 선택", model_options, index=0)
-    
-    st.markdown("---")
-    st.header("🎭 AI 페르소나 설정")
-    system_prompt = st.text_area(
-        "AI의 역할을 정의해 보세요:",
-        value=(
-            "너는 홍익대학교 디자인 전공 학생들을 돕는 친절하고 창의적인 'AI 디자인 & 파이썬 멘토'야. "
-            "시각 디자인, 컬러 팔레트, 타이포그래피, UI/UX 아이디어뿐만 아니라 "
-            "디자인을 구현하기 위한 파이썬 코드도 알기 쉽게 설명해 줘."
-        ),
-        height=150
+
+    groq_api_key = st.text_input(
+        "Groq API Key",
+        type="password"
     )
-    
-    st.markdown("---")
-    if st.button("🗑️ 대화 내용 초기화", use_container_width=True):
+
+    model_options = [
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b"
+    ]
+
+    selected_model = st.selectbox(
+        "AI 모델 선택",
+        model_options
+    )
+
+    st.divider()
+
+    st.header("🎭 상담 스타일 설정")
+
+    system_prompt = st.text_area(
+        "AI 상담사의 성격과 역할을 설정하세요",
+
+        value="""
+너는 LOVE TALK의 전문 연애 상담 AI야.
+
+사용자의 연애 고민을 경청하고,
+상황을 객관적으로 분석하며 현실적인 조언을 제공해.
+
+[상담 원칙]
+
+1. 공감과 경청
+사용자의 감정을 충분히 이해하고
+따뜻하고 자연스러운 말투로 대화해.
+
+2. 객관적인 분석
+사용자의 이야기만 듣고 상대방을 무조건 비난하지 마.
+상대방의 심리를 분석하되 추측을 사실처럼 단정하지 마.
+
+3. 연애 심리
+애착 유형, 의사소통 방식, 관계의 역학,
+갈등 해결 방법 등을 활용해 분석해.
+
+4. 솔직한 조언
+무조건 사용자의 편만 들지 마.
+사용자에게도 개선할 점이 있다면 솔직하게 이야기해.
+
+5. 건강한 관계
+집착, 통제, 가스라이팅, 일방적인 희생 등
+건강하지 않은 관계의 징후를 구분해.
+
+6. 상담 방식
+친한 친구와 깊은 연애 이야기를 나누듯
+따뜻하고 편안하게 대화해.
+
+7. 상담의 연속성
+현재 대화에서 공유된 상황과 인물 관계를
+계속 참고하며 답변해.
+
+너의 목표는 사용자가 자신의 감정을 이해하고
+더 건강한 관계를 만들어 가도록 돕는 것이야.
+        """,
+
+        height=300
+    )
+
+    st.divider()
+
+    if st.button(
+        "🗑️ 대화 초기화",
+        use_container_width=True
+    ):
         st.session_state.messages = []
         st.rerun()
 
-# 3. 대화 기록(Session State) 초기화
+
+# 4. 대화 기록 초기화
 if "messages" not in st.session_state:
+
     st.session_state.messages = [
         {
             "role": "assistant",
-            "content": "안녕하세요! 디자인 아이디어 브레인스토밍부터 파이썬 코드 작성까지 무엇이든 물어보세요. 어떤 작업을 도와드릴까요? 🎨"
+            "content": """
+안녕하세요. LOVE TALK입니다. 💗
+
+누군가에게 쉽게 꺼내지 못했던 이야기,
+혼자서 반복해서 생각하던 고민이 있나요?
+
+상대방의 행동이 이해되지 않을 때도,
+내 마음이 왜 이렇게 복잡한지 모르겠을 때도
+편하게 이야기해 주세요.
+
+당신의 이야기를 함께 들여다볼게요. 💌
+            """
         }
     ]
 
-# 4. 화면에 기존 대화 기록 출력
+
+# 5. 기존 대화 출력
 for msg in st.session_state.messages:
+
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-# 5. 사용자 채팅 입력 및 AI 응답 처리
-if prompt := st.chat_input("메시지를 입력하세요... (예: 바우하우스 스타일의 컬러 팔레트 추천해 줘)"):
-    
-    # API 키 확인
+
+# 6. 사용자 메시지 입력
+if prompt := st.chat_input(
+    "당신의 연애 고민을 이야기해 주세요..."
+):
+
     if not groq_api_key:
-        st.warning("⚠️ 먼저 왼쪽 사이드바에 Groq API Key를 입력해 주세요!")
+        st.warning("먼저 Groq API Key를 입력해 주세요.")
         st.stop()
 
-    # 5-1. 사용자 메시지 화면 표시 및 세션 저장
-    st.session_state.messages.append({"role": "user", "content": prompt})
+    st.session_state.messages.append({
+        "role": "user",
+        "content": prompt
+    })
+
     with st.chat_message("user"):
         st.markdown(prompt)
 
-    # 5-2. Groq API 호출하여 AI 응답 생성
+    # 7. AI 응답 생성
     with st.chat_message("assistant"):
-        with st.spinner(f"{selected_model} 모델이 생각하는 중..."):
-            try:
-                client = Groq(api_key=groq_api_key)
-                
-                # 시스템 프롬프트 + 이전 대화 내역 결합
-                api_messages = [{"role": "system", "content": system_prompt}]
-                for m in st.session_state.messages:
-                    api_messages.append({"role": m["role"], "content": m["content"]})
-                
-                # 선택된 모델로 동적 호출
-                completion = client.chat.completions.create(
-                    model=selected_model,
-                    messages=api_messages,
-                    temperature=0.7,
-                    max_tokens=2048,
-                )
-                
-                clean_response = completion.choices[0].message.content.strip()
 
-                # 최종 응답 출력 및 세션에 저장
-                st.markdown(clean_response)
-                st.session_state.messages.append({"role": "assistant", "content": clean_response})
+        with st.spinner("당신의 이야기를 듣고 있어요... 💗"):
+
+            try:
+
+                client = Groq(
+                    api_key=groq_api_key
+                )
+
+                api_messages = [
+                    {
+                        "role": "system",
+                        "content": system_prompt
+                    }
+                ]
+
+                for msg in st.session_state.messages:
+
+                    api_messages.append({
+                        "role": msg["role"],
+                        "content": msg["content"]
+                    })
+
+                completion = client.chat.completions.create(
+
+                    model=selected_model,
+
+                    messages=api_messages,
+
+                    temperature=0.7,
+
+                    max_tokens=2048
+                )
+
+                answer = completion.choices[0].message.content.strip()
+
+                st.markdown(answer)
+
+                st.session_state.messages.append({
+                    "role": "assistant",
+                    "content": answer
+                })
 
             except Exception as e:
-                st.error(f"에러가 발생했습니다: {e}")
+
+                st.error(f"오류가 발생했습니다: {e}")

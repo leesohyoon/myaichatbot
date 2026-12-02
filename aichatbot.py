@@ -1,110 +1,200 @@
 import streamlit as st
 from groq import Groq
 
+# ==========================================
 # 1. 페이지 설정
+# ==========================================
+
 st.set_page_config(
     page_title="LOVE TALK",
     page_icon="💗",
     layout="centered"
 )
-# 1-1. LOVE TALK Pink & Lemon Design
+
+
+# ==========================================
+# 2. LOVE TALK 디자인 CSS
+# ==========================================
 
 st.markdown("""
 <style>
 
+/* 기본 색상 */
+:root {
+    --pink: #F16F96;
+    --pink-light: #FFF5F7;
+    --pink-soft: #FFE3EB;
+    --lemon: #FFF4A3;
+    --lemon-dark: #F4E68B;
+    --text: #393238;
+}
+
 /* 전체 배경 */
 .stApp {
-    background-color: #FFF0F3;
+    background-color: var(--pink-light) !important;
+    color: var(--text);
+}
+
+/* 메인 영역 */
+[data-testid="stMain"] {
+    background-color: var(--pink-light) !important;
+}
+
+.main .block-container {
+    max-width: 900px;
+    padding-top: 3.5rem;
+    padding-bottom: 5rem;
+}
+
+/* 상단 헤더 */
+[data-testid="stHeader"] {
+    background-color: var(--pink-light) !important;
 }
 
 /* 사이드바 */
 [data-testid="stSidebar"] {
-    background-color: #FFF29A;
-    border-right: none;
+    background-color: var(--lemon) !important;
+    border-right: 1px solid var(--lemon-dark);
 }
 
-/* 메인 영역 */
-.main .block-container {
-    max-width: 900px;
-    padding-top: 3rem;
-    padding-bottom: 5rem;
+[data-testid="stSidebar"] > div:first-child {
+    background-color: var(--lemon) !important;
+}
+
+/* 사이드바 제목 */
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: var(--pink) !important;
 }
 
 /* 제목 */
 h1 {
-    color: #EC5B83 !important;
-    font-weight: 800;
+    color: var(--pink) !important;
+    font-size: 2.8rem !important;
+    font-weight: 800 !important;
     letter-spacing: -1.5px;
 }
 
 h2, h3 {
-    color: #EC5B83 !important;
+    color: var(--pink) !important;
 }
 
-/* 본문 */
+/* 일반 텍스트 */
 p, label {
-    color: #45343A;
+    color: var(--text);
 }
 
-/* 채팅 카드 */
+/* 채팅 메시지 공통 */
 [data-testid="stChatMessage"] {
-    background-color: #FFFFFF;
-    border: 2px solid #FFD6E0;
-    border-radius: 20px;
-    padding: 18px;
-    margin-bottom: 14px;
+    border-radius: 20px !important;
+    padding: 20px !important;
+    margin-bottom: 16px !important;
+    border: 1px solid #F8D9E1 !important;
+    background-color: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(241, 111, 150, 0.05);
 }
 
-/* 사용자 채팅 */
+/* 사용자 메시지 */
 [data-testid="stChatMessage"]:has(
     [data-testid="chatAvatarIcon-user"]
 ) {
-    background-color: #FFE0E8;
+    background-color: var(--pink-soft) !important;
 }
 
-/* AI 채팅 */
+/* AI 메시지 */
 [data-testid="stChatMessage"]:has(
     [data-testid="chatAvatarIcon-assistant"]
 ) {
-    background-color: #FFFFFF;
+    background-color: #FFFFFF !important;
+}
+
+/* 채팅 내용 */
+[data-testid="stChatMessage"] p {
+    color: var(--text) !important;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* 하단 입력 영역 */
+[data-testid="stBottom"] {
+    background-color: var(--pink-light) !important;
+}
+
+[data-testid="stBottomBlockContainer"] {
+    background-color: var(--pink-light) !important;
 }
 
 /* 채팅 입력창 */
 [data-testid="stChatInput"] {
-    background-color: #FFFFFF;
-    border: 2px solid #F47C9B;
-    border-radius: 20px;
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #F3A1B7 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 3px 12px rgba(241, 111, 150, 0.07);
 }
 
-/* 일반 버튼 */
+/* 입력창 포커스 */
+[data-testid="stChatInput"]:focus-within {
+    border: 2px solid var(--pink) !important;
+}
+
+/* 버튼 */
 .stButton > button {
-    background-color: #F47C9B;
-    color: white;
-    border: none;
-    border-radius: 14px;
+    background-color: var(--pink) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 14px !important;
     font-weight: 600;
+    transition: 0.2s ease;
 }
 
 /* 버튼 호버 */
 .stButton > button:hover {
-    background-color: #EC5B83;
-    color: white;
+    background-color: #E75B85 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
 }
 
-/* 입력창 */
-textarea, input {
-    border-radius: 12px !important;
+/* 사이드바 입력창 */
+[data-testid="stSidebar"] input,
+[data-testid="stSidebar"] textarea {
+    border-radius: 10px !important;
+}
+
+/* 선택창 */
+[data-testid="stSelectbox"] {
+    border-radius: 10px;
 }
 
 /* 구분선 */
 hr {
-    border-color: #F7C7D3;
+    border-color: #F5D9E0 !important;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #F3B5C5;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
 }
 
 </style>
 """, unsafe_allow_html=True)
-# 2. 브랜드 디자인
+
+
+# ==========================================
+# 3. 브랜드 디자인
+# ==========================================
+
 st.title("💗 LOVE TALK")
+
 st.caption("마음을 읽고, 관계를 이해하다.")
 
 st.markdown("""
@@ -112,7 +202,11 @@ st.markdown("""
 편하게 이야기해 주세요. 당신의 이야기를 듣겠습니다. 💌
 """)
 
-# 3. 사이드바 설정
+
+# ==========================================
+# 4. 사이드바 설정
+# ==========================================
+
 with st.sidebar:
 
     st.markdown("# 💗 LOVE TALK")
@@ -197,7 +291,10 @@ with st.sidebar:
         st.rerun()
 
 
-# 4. 대화 기록 초기화
+# ==========================================
+# 5. 대화 기록 초기화
+# ==========================================
+
 if "messages" not in st.session_state:
 
     st.session_state.messages = [
@@ -219,14 +316,20 @@ if "messages" not in st.session_state:
     ]
 
 
-# 5. 기존 대화 출력
+# ==========================================
+# 6. 기존 대화 출력
+# ==========================================
+
 for msg in st.session_state.messages:
 
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
 
-# 6. 사용자 메시지 입력
+# ==========================================
+# 7. 사용자 메시지 입력
+# ==========================================
+
 if prompt := st.chat_input(
     "당신의 연애 고민을 이야기해 주세요..."
 ):
@@ -243,7 +346,11 @@ if prompt := st.chat_input(
     with st.chat_message("user"):
         st.markdown(prompt)
 
-    # 7. AI 응답 생성
+
+    # ======================================
+    # 8. AI 응답 생성
+    # ======================================
+
     with st.chat_message("assistant"):
 
         with st.spinner("당신의 이야기를 듣고 있어요... 💗"):

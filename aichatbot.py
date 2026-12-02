@@ -7,19 +7,20 @@ st.set_page_config(
     page_icon="💗",
     layout="centered"
 )
-# 1-1. LOVE TALK 디자인 CSS
+# 1-1. LOVE TALK Pink & Lemon Design
+
 st.markdown("""
 <style>
 
 /* 전체 배경 */
 .stApp {
-    background-color: #FAF7F2;
+    background-color: #FFF0F3;
 }
 
 /* 사이드바 */
 [data-testid="stSidebar"] {
-    background-color: #F2EAE4;
-    border-right: 1px solid #E8D9D2;
+    background-color: #FFF29A;
+    border-right: none;
 }
 
 /* 메인 영역 */
@@ -29,58 +30,75 @@ st.markdown("""
     padding-bottom: 5rem;
 }
 
-/* 메인 제목 */
+/* 제목 */
 h1 {
-    color: #713C4A !important;
-    font-family: sans-serif;
-    font-weight: 700;
+    color: #EC5B83 !important;
+    font-weight: 800;
     letter-spacing: -1.5px;
 }
 
-/* 소제목 */
 h2, h3 {
-    color: #713C4A !important;
+    color: #EC5B83 !important;
 }
 
-/* 일반 텍스트 */
-p, label, span {
-    color: #594A47;
+/* 본문 */
+p, label {
+    color: #45343A;
 }
 
-/* 채팅 메시지 */
+/* 채팅 카드 */
 [data-testid="stChatMessage"] {
     background-color: #FFFFFF;
-    border: 1px solid #EDE1DC;
-    border-radius: 18px;
+    border: 2px solid #FFD6E0;
+    border-radius: 20px;
     padding: 18px;
     margin-bottom: 14px;
 }
 
-/* 입력창 */
+/* 사용자 채팅 */
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-user"]
+) {
+    background-color: #FFE0E8;
+}
+
+/* AI 채팅 */
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-assistant"]
+) {
+    background-color: #FFFFFF;
+}
+
+/* 채팅 입력창 */
 [data-testid="stChatInput"] {
     background-color: #FFFFFF;
-    border: 1px solid #D9A6AC;
-    border-radius: 18px;
+    border: 2px solid #F47C9B;
+    border-radius: 20px;
 }
 
-/* 버튼 */
+/* 일반 버튼 */
 .stButton > button {
-    background-color: #713C4A;
+    background-color: #F47C9B;
     color: white;
     border: none;
-    border-radius: 12px;
-    transition: 0.2s;
+    border-radius: 14px;
+    font-weight: 600;
 }
 
-/* 버튼 마우스 효과 */
+/* 버튼 호버 */
 .stButton > button:hover {
-    background-color: #9B6673;
+    background-color: #EC5B83;
     color: white;
 }
 
 /* 입력창 */
 textarea, input {
-    border-radius: 10px !important;
+    border-radius: 12px !important;
+}
+
+/* 구분선 */
+hr {
+    border-color: #F7C7D3;
 }
 
 </style>
